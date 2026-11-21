@@ -4,7 +4,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <RootNamespace>WebServiceServer</RootNamespace>
+    <RootNamespace>WebServerService</RootNamespace>
     <NoWarn>1701;1702;1591</NoWarn>
     <PublishReadyToRun>true</PublishReadyToRun>
     <PublishSingleFile>false</PublishSingleFile>
@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="WebServiceServer.Services.json">
+    <None Update="WebServerService.Services.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

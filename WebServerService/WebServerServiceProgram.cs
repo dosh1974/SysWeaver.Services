@@ -1,9 +1,9 @@
 ﻿using SysWeaver.OsServices;
 
-namespace WebServiceServer
+namespace WebServerService
 {
 
-    internal class WebServiceServerProgram
+    internal class WebServerServiceProgram
     {
         static void Main(string[] args)
         {

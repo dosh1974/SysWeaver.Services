@@ -23,16 +23,34 @@ flowchart LR
   Client --> EP["local end points"]
 ```
 
-## Running it
+## Key features
 
-- Started with `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)), service name `ReverseProxyClient`: `ReverseProxyClient debug` runs it in the console, `ReverseProxyClient install` / `start` installs and runs it as a Windows service (requires elevation).
-- Manifest: [`ReverseProxyClient.Services.json`](ReverseProxyClient.Services.json) (copied to the output folder). Key services:
-  - `ReverseProxyClient`: the server url is read from `$(KeyFolder)/ReverseProxyClient_Server.txt` and the credentials from `$(KeyFolder)/ReverseProxyClient_ReverseProxyServer.txt`; with no end points configured it exposes this service itself
-  - `SimpleAuthorizer` (users in `$(KeyFolder)/ReverseProxyClient_Users.txt`), `AuthManagerService`, `LoginService`
-  - the standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`)
-  - `NetHttpServerService` listening on `https://*:9443` with a `LanCertificateProvider` certificate (from a [SwLanCertManager](../SwLanCertManager/README.md)), `FirewallHandler`; an `AcmeCertificateProvider` entry is commented out
-- `$(KeyFolder)` defaults to `C:\Keys` on Windows (configurable with the `KeyFolder` key in `ReverseProxyClient.Config.json`).
-- Serves its own web UI locally and its end points through the reverse proxy server.
+- `ReverseProxyClient`: the server url is read from `$(KeyFolder)/ReverseProxyClient_Server.txt` and the credentials from `$(KeyFolder)/ReverseProxyClient_ReverseProxyServer.txt`; with no `EndPoints` configured it exposes this service itself (as the end point `AutoService`)
+- Authentication with `SimpleAuthorizer` (users in `$(KeyFolder)/ReverseProxyClient_Users.txt`), `AuthManagerService` and `LoginService`
+- The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`)
+- `NetHttpServerService` listening on `https://*:9443` with a `LanCertificateProvider` certificate (from a [SwLanCertManager](../SwLanCertManager/README.md)), and `FirewallHandler`; an `AcmeCertificateProvider` entry is commented out
+
+## Key components
+
+- [`ReverseProxyClientProgram.cs`](ReverseProxyClientProgram.cs) — the entry point: `ServiceHost.Run` with service name `ReverseProxyClient`, runs elevated
+- [`ReverseProxyClient.Services.json`](ReverseProxyClient.Services.json) — the service manifest (copied to the output folder)
+- [`ReverseProxyClient.csproj`](ReverseProxyClient.csproj) — the project and its SysWeaver references
+
+## Using it
+
+`ReverseProxyClient debug` runs it in the console, `ReverseProxyClient install` / `start` installs and runs it as a Windows service (requires elevation). `$(KeyFolder)` defaults to `C:\Keys` on Windows (configurable with the `KeyFolder` key in `ReverseProxyClient.Config.json`).
+
+The client in the manifest:
+
+```json
+{
+  "Type": "SysWeaver.ReverseProxy.ReverseProxyClient, SysWeaver.ReverseProxy",
+  "Params": {
+    "BaseUrl": "$(KeyFolder)/ReverseProxyClient_Server.txt",
+    "CredFile": "$(KeyFolder)/ReverseProxyClient_ReverseProxyServer.txt"
+  }
+}
+```
 
 ## Limitations and considerations
 
@@ -48,4 +66,5 @@ flowchart LR
 ## Relationships
 
 - **Project:** [`ReverseProxyClient.csproj`](ReverseProxyClient.csproj)
+- **Uses:** a [ReverseProxyServer](../ReverseProxyServer/README.md), a [SwLanCertManager](../SwLanCertManager/README.md) (certificate)
 - **Builds on:** [SysWeaver.MicroService.Auth](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Auth/README.md), [SysWeaver.MicroService.Edit](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Edit/README.md), [SysWeaver.MicroService.NetHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.NetHttpServer/README.md), [SysWeaver.MicroServices.Log](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroServices.Log/README.md), [SysWeaver.OsServices.ServiceHostFactoryWin32NT](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryWin32NT/README.md), [SysWeaver.ReverseProxy](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.ReverseProxy/README.md), [SysWeaver.Security](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.Security/README.md), [SysWeaver.Serialization.SwJson](https://github.com/dosh1974/SysWeaver/blob/main/Serialization/SysWeaver.Serialization.SwJson/README.md)

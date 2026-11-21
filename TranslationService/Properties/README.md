@@ -2,7 +2,7 @@
 
 [⬆ TranslationService](../README.md)
 
-> Visual Studio project properties of TranslationService; only holds the publish profiles.
+> Visual Studio project properties of TranslationService; only holds the publish profiles (a `launchSettings.json` with the `debug` launch profile is ignored by git).
 
 | | |
 |---|---|

@@ -23,16 +23,34 @@ flowchart LR
   LCM --> Acme["ACME (Let's Encrypt by default)"]
 ```
 
-## Running it
+## Key features
 
-- Started with `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)), service name `SysWeaver.LanCert` (restart on failure enabled): `SwLanCertManager debug` runs it in the console, `SwLanCertManager install` / `start` installs and runs it as a Windows service (requires elevation).
-- Manifest: [`SwLanCertManager.Services.json`](SwLanCertManager.Services.json) (copied to the output folder). Key services:
-  - `LanCertificateManagerService`, with `Email` and `Domains` left empty in the shipped manifest (must be filled in)
-  - `SimpleAuthorizer` (users, including the client machines' service accounts, in `$(KeyFolder)/LanCertManager_Users.txt`), `AuthManagerService`, `LoginService`
-  - the standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`)
-  - `NetHttpServerService` listening on `https://*` with a `LanCertificateProvider` certificate, `FirewallHandler`; `SelfSignedCertificateProvider` and `AcmeCertificateProvider` alternatives are commented out
-- `$(KeyFolder)` defaults to `C:\Keys` on Windows (configurable with the `KeyFolder` key in `SwLanCertManager.Config.json`).
-- Serves the certificate API for the LAN machines and an admin web UI over HTTPS.
+- `LanCertificateManagerService`: issues and renews the LAN certificates through ACME; `Email` and `Domains` are left empty in the shipped manifest (must be filled in)
+- Authentication with `SimpleAuthorizer` (users, including the client machines' service accounts, in `$(KeyFolder)/LanCertManager_Users.txt`), `AuthManagerService` and `LoginService`
+- The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`): an admin web UI
+- `NetHttpServerService` listening on `https://*` with a `LanCertificateProvider` certificate, and `FirewallHandler`; `SelfSignedCertificateProvider` and `AcmeCertificateProvider` alternatives are commented out
+
+## Key components
+
+- [`SwLanCertManagerProgram.cs`](SwLanCertManagerProgram.cs) — the entry point: `ServiceHost.Run` with service name `SysWeaver.LanCert`, runs elevated, restarts on failure
+- [`SwLanCertManager.Services.json`](SwLanCertManager.Services.json) — the service manifest (copied to the output folder)
+- [`SwLanCertManager.csproj`](SwLanCertManager.csproj) — the project and its SysWeaver references
+
+## Using it
+
+`SwLanCertManager debug` runs it in the console, `SwLanCertManager install` / `start` installs and runs it as a Windows service (requires elevation). `$(KeyFolder)` defaults to `C:\Keys` on Windows (configurable with the `KeyFolder` key in `SwLanCertManager.Config.json`).
+
+The manager in the manifest (fill in the ACME account e-mail and the domains):
+
+```json
+{
+  "Type": "SysWeaver.MicroService.LanCertificateManagerService, SysWeaver.MicroService.LanCertificateManager",
+  "Params": {
+    "Email": "",
+    "Domains": [ "", "" ]
+  }
+}
+```
 
 ## Limitations and considerations
 
@@ -48,4 +66,5 @@ flowchart LR
 ## Relationships
 
 - **Project:** [`SwLanCertManager.csproj`](SwLanCertManager.csproj)
+- **Used by:** every SysWeaver server with a `LanCertificateProvider` (ex: [ReverseProxyClient](../ReverseProxyClient/README.md), [SwServerManager](../SwServerManager/README.md), [WebServerService](../WebServerService/README.md))
 - **Builds on:** [SysWeaver.HttpServer.ExploreModule](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.HttpServer.ExploreModule/README.md), [SysWeaver.HttpServer.IconModule](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.HttpServer.IconModule/README.md), [SysWeaver.MicroService.Auth](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Auth/README.md), [SysWeaver.MicroService.Edit](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Edit/README.md), [SysWeaver.MicroService.HttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.HttpServer/README.md), [SysWeaver.MicroService.LanCertificateManager](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.LanCertificateManager/README.md), [SysWeaver.MicroService.NetHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.NetHttpServer/README.md), [SysWeaver.MicroServices.Log](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroServices.Log/README.md), [SysWeaver.OsServices.ServiceHostFactoryWin32NT](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryWin32NT/README.md), [SysWeaver.Serialization.SwJson](https://github.com/dosh1974/SysWeaver/blob/main/Serialization/SysWeaver.Serialization.SwJson/README.md)

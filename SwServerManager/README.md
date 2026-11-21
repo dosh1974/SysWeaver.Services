@@ -26,16 +26,47 @@ flowchart LR
 
 The executable only contains the entry point; the functionality comes from [SysWeaver.MicroService.ServerManager](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.ServerManager/README.md), [SysWeaver.MicroService.FolderSync](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.FolderSync/README.md) and the web platform services, composed in the manifest.
 
-## Running it
+## Key features
 
-- Started with `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)), service name `SysWeaver.ServerManager` (restart on failure enabled): `SwServerManager debug` runs it in the console, `SwServerManager install` / `start` installs and runs it as a Windows service or systemd unit (requires elevation).
-- Manifests (copied to the output folder): the OS specific `<Exe>.Services.<OS>.json` is used if present, else `<Exe>.Services.json`:
-  - [`SwServerManager.Services.json`](SwServerManager.Services.json) (Windows): `ServerManagerService` (managing the `IpLocationService` and `GameWeaver` services, MySQL text files), `FolderSyncService` (a `Test` managed folder), `FileUploaderService`, `MediaService`, `ChartJsService`, `MySqlApiAuditService` (`ServerManager` schema), the standard web UI services, `SimpleAuthorizer` (users in `$(KeyFolder)/ServerManager_Users.txt`) with `AuthManagerService` / `LoginService`, `AspHttpServerService` on `https://*` with a `LanCertificateProvider` certificate and `FirewallHandler`
-  - [`SwServerManager.Services.Linux.json`](SwServerManager.Services.Linux.json) (Linux): the same set without managed services, managed folders and text files, using a `SelfSignedCertificateProvider` certificate
-- [`SwServerManager.Config.jsonxx`](SwServerManager.Config.jsonxx): a disabled application config (sets `AllFolders`); rename it to `SwServerManager.Config.json` to use it.
+The OS specific `<Exe>.Services.<OS>.json` is used if present, else `<Exe>.Services.json`:
+
+- [`SwServerManager.Services.json`](SwServerManager.Services.json) (Windows):
+  - `ServerManagerService` (`SyncAuth` `Debug,Admin,Service`; managing the `IpLocationService` and `GameWeaver` services; the MySQL 5.7 config and log files as text files) and `FolderSyncService` (a `Test` managed folder, `D:\Temp\SyncSource`, pull allowed)
+  - `FileUploaderService`, `MediaService`, `ChartJsService` and the standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService` with `"Auth": null`, `WebMenuService`, `TypeService`)
+  - `SimpleAuthorizer` (users in `$(KeyFolder)/ServerManager_Users.txt`) with `AuthManagerService` / `LoginService`
+  - `NetHttpServerService` on `https://*` with a `LanCertificateProvider` certificate, and `FirewallHandler`
+  - commented out: `MySqlApiAuditService` (`ServerManager` schema), the Zstd compressor, the image and compression http transformers and an `AcmeCertificateProvider`
+- [`SwServerManager.Services.Linux.json`](SwServerManager.Services.Linux.json) (Linux): the same services without managed services, managed folders and text files, with `MySqlApiAuditService` (`ServerManager` schema, `$(KeyFolder)/MySql.txt`), a `SelfSignedCertificateProvider` certificate and the Kestrel based `AspHttpServerService` on `https://*`
 - `AppInfo` names the application `$(MachineNameCased)Manager`, so each machine's manager shows its own name.
-- Publish profiles: `Properties/PublishProfiles/WIndows_x64.pubxml` (win-x64) and `Linux_x64.pubxml` (linux-x64), both self-contained.
-- Serves the server manager web UI and the folder sync and management APIs over HTTPS.
+
+## Key components
+
+- [`ServerManagerProgram.cs`](ServerManagerProgram.cs) — the entry point: `ServiceHost.Run` with service name `SysWeaver.ServerManager`, runs elevated, restarts on failure
+- [`SwServerManager.Services.json`](SwServerManager.Services.json) / [`SwServerManager.Services.Linux.json`](SwServerManager.Services.Linux.json) — the service manifests (copied to the output folder)
+- [`SwServerManager.Config.jsonxx`](SwServerManager.Config.jsonxx) — a disabled application config (sets `AllFolders`); rename it to `SwServerManager.Config.json` to use it
+- [`SwServerManager.csproj`](SwServerManager.csproj) — the project and its SysWeaver references; it also references the optional Fenrir service (`..\..\SysWeaver.Temp\SysWeaver.MicroService.Fenrir`, an internal repository next to this one) when that project exists, so its assemblies are in the output, but it is only loaded when a manifest adds it by its type name
+
+## Using it
+
+`SwServerManager debug` runs it in the console, `SwServerManager install` / `start` installs and runs it as a Windows service or systemd unit (requires elevation). Publish it with `Build_SwServerManager.bat` or one of the profiles in [`Properties/PublishProfiles`](Properties/PublishProfiles/README.md) (win-x64 and linux-x64, self-contained).
+
+The management services in the manifest (Windows, shortened):
+
+```json
+{
+  "Type": "SysWeaver.MicroService.FolderSyncService, SysWeaver.MicroService.FolderSync",
+  "Params": {
+    "ManagedFolders": [ { "Name": "Test", "DiscFolder": "D:\\Temp\\SyncSource", "AllowPull": true } ]
+  }
+},
+{
+  "Type": "SysWeaver.MicroService.ServerManagerService, SysWeaver.MicroService.ServerManager",
+  "Params": {
+    "SyncAuth": "Debug,Admin,Service",
+    "Services": [ { "Name": "IpLocationService" }, { "Name": "GameWeaver" } ]
+  }
+}
+```
 
 ## Limitations and considerations
 

@@ -2,7 +2,7 @@
 
 [⬆ SysWeaver.Services overview](../README.md)
 
-> ComfyUI media server: web API's that create images, videos, music, speech and sounds using ComfyUI workflows, behind an authenticated HTTPS web UI.
+> ComfyUI media server: web API's (and MCP tools) that create images, videos, music, speech and sounds using ComfyUI workflows, behind an authenticated HTTPS web UI.
 
 | | |
 |---|---|
@@ -11,29 +11,64 @@
 
 ## Purpose
 
-Exposes the task methods of [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md) (`TextToImage`, `ImagesToImage`, `TextToVideo`, `ImagesToVideo`, `TextToMusic`, `TextToSpeech` and `TextToSound`) as web API's, so that other services and clients can create media without knowing anything about the ComfyUI workflows. Drop API format workflows in the workflow folder, they are analyzed at start up and the first one (alphabetically) of each kind is the default.
+Exposes the task methods of [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md) (`TextToImage`, `ImagesToImage`, `TextToVideo`, `ImagesToVideo`, `TextToMusic`, `TextToSpeech` and `TextToSound`) as web API's and as MCP tools, so that other services, clients and AI agents can create media without knowing anything about the ComfyUI workflows. Drop API format workflows in a workflow folder: they are analyzed at start up and the first one (alphabetically) of each kind is the default.
 
 ## How it fits into SysWeaver
 
-The executable only contains the entry point, the [WebServerService](../WebServerService/README.md) manifest is extended with two services (registered before the http server):
+```mermaid
+flowchart LR
+  Client["browser / service"] --> Api["ComfyUiApiService<br/>Api/comfyui/..."]
+  Agent["MCP client"] --> Mcp["McpService<br/>/mcp"]
+  Mcp --> Api
+  Api --> Comfy["ComfyUiService<br/>(workflows)"]
+  Comfy --> Server["ComfyUI server<br/>with ComfyUI-Connect"]
+```
 
-- `ComfyUiService` ([SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md)): the ComfyUI client, the workflows in `TaskWorkflowFolders` are loaded and analyzed
-- `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`)
+The executable only contains the entry point. The manifest is the [WebServerService](../WebServerService/README.md) one (plus `MediaService`), extended with three services registered before the http server:
 
-## Running it
+- `ComfyUiService` ([SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md)): the ComfyUI client; the workflows in `TaskWorkflowFolders` are loaded and analyzed
+- `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`), plus the loaded workflows (`GetWorkflowNames`, `GetDefaultWorkflows`, the *ComfyUI workflows* table)
+- `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the AI tools of all services and the web API's of `ComfyUiApiService`
 
-- Started with `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)), service name `ComfyUiService`: `ComfyUiService debug` runs it in the console (a manifest that listens on `https://*` or adds firewall rules needs an elevated console); `ComfyUiService install` / `start` installs and runs it as an OS service (requires elevation).
-- Manifest: [`ComfyUiService.Services.json`](ComfyUiService.Services.json) (copied to the output folder). Key services:
-  - `SimpleAuthorizer` (users in `$(KeyFolder)/ComfyUi_Users.txt`), `AuthManagerService`, `LoginService`
-  - the standard web UI services (as in WebServerService)
-  - `ComfyUiService`: `EndPoint` (default `http://127.0.0.1:8188`), an optional api key file `$(KeyFolder)/ComfyUi.txt` (only needed if ComfyUI is behind an authenticating proxy), workflows in `$(ExecutableDir)/ComfyUiWorkflows`
-  - `ComfyUiApiService`: `Auth` is the auth of all API's (empty = any logged in user)
-  - `NetHttpServerService` listening on `https://*` with a LAN certificate, `FirewallHandler`
+## Key features
+
+- Media creation web API's, one per ComfyUI task type, with the auth of `ComfyUiApiService` (`Auth`, empty = any logged in user)
+- MCP end point `/mcp` (`Auth` empty = any logged in user, an API key can be used as `Authorization: Bearer <key>`); generated files are returned as urls under `/mcp/data/...` (`ProxyData`, kept in memory for `DataLifetimeMinutes` = 60) and long tool calls (ex: video generation) are streamed as server sent events with a keep alive every 15 seconds
+- Authentication with `SimpleAuthorizer` (users in `$(KeyFolder)/ComfyUi_Users.txt`), `AuthManagerService` and `LoginService`
+- The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`, `IsoDataService`) and `MediaService`, so created media can be viewed in the browser
+- `NetHttpServerService` listening on `https://*` with a `LanCertificateProvider` certificate (an `AcmeCertificateProvider` entry is commented out) and `FirewallHandler`
+
+## Key components
+
+- [`ComfyUiServiceProgram.cs`](ComfyUiServiceProgram.cs) — the entry point: `ServiceHost.Run` with service name `ComfyUiService`, no elevation needed
+- [`ComfyUiService.Services.json`](ComfyUiService.Services.json) — the service manifest (copied to the output folder)
+- [`ComfyUiService.csproj`](ComfyUiService.csproj) — the project and its SysWeaver references
+
+## Using it
+
+`ComfyUiService debug` runs it in the console (a manifest that listens on `https://*` or adds firewall rules needs an elevated console); `ComfyUiService install` / `start` installs and runs it as an OS service (requires elevation).
+
+The ComfyUI client in the manifest:
+
+```json
+{
+  "Type": "SysWeaver.AI.ComfyUiService, SysWeaver.AI.ComfyUi",
+  "Params": {
+    "EndPoint": "http://127.0.0.1:8188",
+    "CredFile": "$(KeyFolder)/ComfyUi.txt",
+    "WorkflowFolder": "$(ExecutableDir)/ComfyUiWorkflows",
+    "TaskWorkflowFolders": [ "$(ExecutableDir)/ComfyUiWorkflows", "D:\\ComfuUiWorkflowsAPI" ]
+  }
+}
+```
+
+`CredFile` is an optional api key (sent as an `Authorization` header, only needed if ComfyUI is behind an authenticating proxy; ignored when the file doesn't exist). `WorkflowFolder` holds the workflows used by `RunWorkflow`, all `*.json` files in `TaskWorkflowFolders` are analyzed and used by the task methods.
 
 ## Limitations and considerations
 
 - Requires a ComfyUI server with [ComfyUI-Connect](https://github.com/Good-Dream-Studio/ComfyUI-Connect) (audio results require a ComfyUI-Connect that also collects `"audio"` outputs).
-- A request doesn't return until the workflow has completed (minutes for a video), clients need a long time out.
+- A request doesn't return until the workflow has completed (minutes for a video): web API clients need a long time out, MCP clients should accept server sent events.
+- The shipped manifest is the author's own configuration (the `D:\ComfuUiWorkflowsAPI` workflow folder, the users file): adapt it before use.
 - See the SysWeaver.AI.ComfyUi README for how workflows are analyzed and how to annotate them.
 
 ## Folder layout
@@ -45,4 +80,4 @@ The executable only contains the entry point, the [WebServerService](../WebServe
 ## Relationships
 
 - **Project:** [`ComfyUiService.csproj`](ComfyUiService.csproj)
-- **Builds on:** [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md), [SysWeaver.IsoData](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.IsoData/README.md), [SysWeaver.MicroService.AspHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.AspHttpServer/README.md), [SysWeaver.MicroService.Auth](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Auth/README.md), [SysWeaver.MicroService.Edit](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Edit/README.md), [SysWeaver.MicroService.NetHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.NetHttpServer/README.md), [SysWeaver.MicroServices.Log](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroServices.Log/README.md), [SysWeaver.OsServices.ServiceHostFactoryUnix](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryUnix/README.md), [SysWeaver.OsServices.ServiceHostFactoryWin32NT](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryWin32NT/README.md), [SysWeaver.Security.Acme](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.Security.Acme/README.md), [SysWeaver.Serialization.SwJson](https://github.com/dosh1974/SysWeaver/blob/main/Serialization/SysWeaver.Serialization.SwJson/README.md)
+- **Builds on:** [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md), [SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md), [SysWeaver.IsoData](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.IsoData/README.md), [SysWeaver.MicroService.AspHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.AspHttpServer/README.md), [SysWeaver.MicroService.Auth](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Auth/README.md), [SysWeaver.MicroService.Edit](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Edit/README.md), [SysWeaver.MicroService.Media](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.Media/README.md), [SysWeaver.MicroService.NetHttpServer](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroService.NetHttpServer/README.md), [SysWeaver.MicroServices.Log](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.MicroServices.Log/README.md), [SysWeaver.OsServices.ServiceHostFactoryUnix](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryUnix/README.md), [SysWeaver.OsServices.ServiceHostFactoryWin32NT](https://github.com/dosh1974/SysWeaver/blob/main/Platform/SysWeaver.OsServices.ServiceHostFactoryWin32NT/README.md), [SysWeaver.Security.Acme](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.Security.Acme/README.md), [SysWeaver.Serialization.SwJson](https://github.com/dosh1974/SysWeaver/blob/main/Serialization/SysWeaver.Serialization.SwJson/README.md)

@@ -26,23 +26,39 @@ flowchart LR
 
 The executable only contains the entry point; all functionality comes from [SysWeaver.IpLocation](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.IpLocation/README.md), [SysWeaver.IpLocation.MySqlCache](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.IpLocation.MySqlCache/README.md) and the web platform services, composed in the manifest.
 
-## Running it
+## Key features
 
-- Started with `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)), service name `IpLocationService`: `IpLocationService debug` runs it in the console, `IpLocationService install` / `start` installs and runs it as an OS service (requires elevation).
-- Manifest: [`IpLocationService.Services.json`](IpLocationService.Services.json) (copied to the output folder). Key services:
-  - `AppIpgeolocationIoSource` and `Ip2locationIoSource` (API keys in `C:\Keys\app.ipgeolocation.io.txt` and `C:\Keys\ip2location.io.txt`), `IpLocationMySqlCache` (`C:\Keys\MySql.txt`) and `IpLocationService`; an `IlsSysWeaverService` source (using another server) is present but commented out
-  - `SimpleAuthorizer` (users in `C:\Keys\IpLocationUsers.txt`), `AuthManagerService`, `LoginService`
-  - the standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`, `IsoDataService`), `ChartJsService`, `ExcelService` and `ChartJsExcelService` (GemBox license in `C:\Keys\GemBox.Spreadsheet.txt`)
-  - `MySqlApiAuditService` (API audit in the `IpLocation` schema)
-  - `NetHttpServerService` listening on `https://*:443/` (basic auth allowed) with a `SelfSignedCertificateProvider` certificate for `iplocation.sysweaver.com`, `FirewallHandler`
-- Serves IP location lookups (API and tables) over HTTPS.
+- Sources `AppIpgeolocationIoSource` and `Ip2locationIoSource` (API keys in `C:\Keys\app.ipgeolocation.io.txt` and `C:\Keys\ip2location.io.txt`), the cache `IpLocationMySqlCache` (`C:\Keys\MySql.txt`) and `IpLocationService`: IP location lookups as API's and tables; an `IlsSysWeaverService` source (using another IP location server) is present but commented out
+- Authentication with `SimpleAuthorizer` (users in `C:\Keys\IpLocationUsers.txt`), `AuthManagerService` and `LoginService`
+- The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`, `IsoDataService`), `ChartJsService`, `ExcelService` and `ChartJsExcelService` (GemBox license in `C:\Keys\GemBox.Spreadsheet.txt`)
+- API audit with `MySqlApiAuditService` (schema `IpLocation`)
+- `NetHttpServerService` listening on `https://*:443/` (basic auth allowed) with a `SelfSignedCertificateProvider` certificate for `iplocation.sysweaver.com`, and `FirewallHandler`
+
+## Key components
+
+- [`IpLocationServiceProgram.cs`](IpLocationServiceProgram.cs) — the entry point: `ServiceHost.Run` with service name `IpLocationService`, runs elevated
+- [`IpLocationService.Services.json`](IpLocationService.Services.json) — the service manifest (copied to the output folder)
+- [`IpLocationService.csproj`](IpLocationService.csproj) — the project and its SysWeaver references
+
+## Using it
+
+`IpLocationService debug` runs it in the console, `IpLocationService install` / `start` installs and runs it as an OS service (requires elevation).
+
+The sources, the cache and the service in the manifest:
+
+```json
+{ "Type": "SysWeaver.IpLocation.Sources.AppIpgeolocationIoSource, SysWeaver.IpLocation", "Params": { "CredFile": "C:\\Keys\\app.ipgeolocation.io.txt" } },
+{ "Type": "SysWeaver.IpLocation.Sources.Ip2locationIoSource, SysWeaver.IpLocation", "Params": { "CredFile": "C:\\Keys\\ip2location.io.txt" } },
+{ "Type": "SysWeaver.IpLocation.Caches.IpLocationMySqlCache, SysWeaver.IpLocation.MySqlCache", "Params": { "CredFile": "C:\\Keys\\MySql.txt" } },
+{ "Type": "SysWeaver.IpLocation.IpLocationService, SysWeaver.IpLocation" }
+```
 
 ## Limitations and considerations
 
 - Requires a MySQL server for the cache and the API audit.
 - The commercial sources require API keys and are rate / quota limited.
 - The shipped manifest is the author's own configuration: key file locations, host name and the development `FileHttpServerModule` folders (`D:\SysWeaver\...\srcWeb`) must be adapted.
-- The publish profile targets `win-x64` (self-contained); the Unix service host factory is referenced, so it can also be run as a systemd service when published for Linux.
+- The publish profile targets `win-x64` (self-contained) and the project restores for `win-x64` only (`RuntimeIdentifiers`); the Unix service host factory is referenced, so a Linux build could run it as a systemd service, but that is not set up.
 
 ## Folder layout
 

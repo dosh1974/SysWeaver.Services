@@ -119,7 +119,7 @@
   {
     "Type": "SysWeaver.AI.LlmTranslator, SysWeaver.AI.LlmTranslator",
     "Params": {
-      // Open AI (must match EndPoint and CredFile in OpenAiService params)
+      // Open AI (must match the AI service above: GoogleAiService, or EndPoint and CredFile of an OpenAiService)
 
       //"LowModel": "gpt-oss-120b", // $0.10 + $0.40
       //"MediumModel": "gpt-oss-120b", // $0.40 + $1.60
@@ -132,20 +132,20 @@
       "HighModel": "gpt-4.1" // $2.00 + $8.00
       */
 
-      // Google (must match EndPoint and CredFile in OpenAiService params)
+      // Google (must match the AI service above: GoogleAiService, or EndPoint and CredFile of an OpenAiService)
       /*      "LowModel": "gemini-2.0-flash-lite", // $0.075 + $0.30
       "MediumModel": "gemini-2.5-flash-lite", // $0.10 + $0.40
       "HighModel": "gemini-2.5-flash-lite", // $0.10 + $0.40
 */
 
-      // Google (must match EndPoint and CredFile in OpenAiService params)
+      // Google (must match the AI service above: GoogleAiService, or EndPoint and CredFile of an OpenAiService)
       "LowModel": "gemini-3.1-flash-lite-preview", // $0.25 + $1.50
       "MediumModel": "gemini-3.1-flash-lite-preview", // $0.25 + $1.50
       "HighModel": "gemini-3.1-pro-preview", // $2 + $12
 
 
       /*
-      // Local (must match EndPoint in OpenAiService params)
+      // Local (must match EndPoint of an OpenAiService)
       "LowModel": "gemma-4-e4b", // Local "free"
       "MediumModel": "gemma-4-e4b", // Local "free"
       "HighModel": "gemma-4-e4b" // Local "free"

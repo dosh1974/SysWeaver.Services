@@ -159,5 +159,5 @@
   <Project Path="SwLanCertManager/SwLanCertManager.csproj" />
   <Project Path="SwServerManager/SwServerManager.csproj" />
   <Project Path="TranslationService/TranslationService.csproj" />
-  <Project Path="WebServerService/WebServiceServer.csproj" />
+  <Project Path="WebServerService/WebServerService.csproj" />
 </Solution>
