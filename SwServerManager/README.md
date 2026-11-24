@@ -33,6 +33,7 @@ The OS specific `<Exe>.Services.<OS>.json` is used if present, else `<Exe>.Servi
 - [`SwServerManager.Services.json`](SwServerManager.Services.json) (Windows):
   - `ServerManagerService` (`SyncAuth` `Debug,Admin,Service`; managing the `IpLocationService` and `GameWeaver` services; the MySQL 5.7 config and log files as text files) and `FolderSyncService` (a `Test` managed folder, `D:\Temp\SyncSource`, pull allowed)
   - `FileUploaderService`, `MediaService`, `ChartJsService` and the standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService` with `"Auth": null`, `WebMenuService`, `TypeService`)
+  - `SimpleAuditService` (audited calls in files, *Admin / Audit browser*)
   - `SimpleAuthorizer` (users in `$(KeyFolder)/ServerManager_Users.txt`) with `AuthManagerService` / `LoginService`
   - `NetHttpServerService` on `https://*` with a `LanCertificateProvider` certificate, and `FirewallHandler`
   - commented out: `MySqlApiAuditService` (`ServerManager` schema), the Zstd compressor, the image and compression http transformers and an `AcmeCertificateProvider`

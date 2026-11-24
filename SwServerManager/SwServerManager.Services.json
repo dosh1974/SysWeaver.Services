@@ -37,6 +37,10 @@
     "Type": "SysWeaver.MicroService.LoginService, SysWeaver.MicroService.Auth"
   },
 
+  {
+    "Type": "SysWeaver.MicroService.SimpleAuditService, SysWeaver.MicroService.HttpServer"
+  },
+
   /*
   {
     "Type": "SysWeaver.MicroService.MySqlApiAuditService, SysWeaver.MicroService.MySqlAudit",
