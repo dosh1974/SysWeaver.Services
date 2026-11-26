@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\SysWeaver\Compression\SysWeaver.Compression.ZstdSharp\SysWeaver.Compression.ZstdSharp.csproj" />
+    <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.McpService\SysWeaver.AI.McpService.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.HttpServer.ExploreModule\SysWeaver.HttpServer.ExploreModule.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.HttpServer.IconModule\SysWeaver.HttpServer.IconModule.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.HttpTransformer.Compress\SysWeaver.HttpTransformer.Compress.csproj" />

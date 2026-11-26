@@ -28,12 +28,12 @@ The executable only contains the entry point. The manifest is the [WebServerServ
 
 - `ComfyUiService` ([SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md)): the ComfyUI client; the workflows in `TaskWorkflowFolders` are loaded and analyzed
 - `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`), plus the loaded workflows (`GetWorkflowNames`, `GetDefaultWorkflows`, the *ComfyUI workflows* table)
-- `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the AI tools of all services and the web API's of `ComfyUiApiService`
+- `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the web API's of `ComfyUiApiService`
 
 ## Key features
 
-- Media creation web API's, one per ComfyUI task type, with the auth of `ComfyUiApiService` (`Auth`, empty = any logged in user)
-- MCP end point `/mcp` (`Auth` empty = any logged in user, an API key can be used as `Authorization: Bearer <key>`); generated files are returned as urls under `/mcp/data/...` (`ProxyData`, kept in memory for `DataLifetimeMinutes` = 60) and long tool calls (ex: video generation) are streamed as server sent events with a keep alive every 15 seconds
+- Media creation web API's, one per ComfyUI task type, with the auth of `ComfyUiApiService` (`Auth` = "service": API keys with the `service` token and users with the `debug` or `dev` token)
+- MCP end point `/mcp` (`Auth` = "service", as above; an API key is sent as `Authorization: Bearer <key>`); generated files are returned as urls under `/mcp/data/...` (`ProxyData`, kept in memory for `DataLifetimeMinutes` = 60) and long tool calls (ex: video generation) are streamed as server sent events with a keep alive every 15 seconds
 - Authentication with `SimpleAuthorizer` (users in `$(KeyFolder)/ComfyUi_Users.txt`), `AuthManagerService` and `LoginService`
 - The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`, `IsoDataService`) and `MediaService`, so created media can be viewed in the browser
 - `NetHttpServerService` listening on `https://*` with a `LanCertificateProvider` certificate (an `AcmeCertificateProvider` entry is commented out) and `FirewallHandler`

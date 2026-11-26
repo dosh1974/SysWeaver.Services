@@ -109,18 +109,18 @@
   {
     "Type": "SysWeaver.AI.ComfyUiApiService, SysWeaver.AI.ComfyUi",
     "Params": {
-      // Empty = any logged in user
-      "Auth": ""
+      // "service" = API keys with the "service" token and users with the "debug" or "dev" token (empty = any logged in user, but no API keys)
+      "Auth": "service"
     }
   },
 
-  // MCP (Model Context Protocol) end point at "/mcp", exposes the AI tools of all services and the web API's of ComfyUiApiService (TextToImage etc, generated files are returned as urls at "/mcp/data/...")
+  // MCP (Model Context Protocol) end point at "/mcp", exposes the web API's of ComfyUiApiService (TextToImage etc, generated files are returned as urls at "/mcp/data/...")
   {
     "Type": "SysWeaver.AI.McpService, SysWeaver.AI.McpService",
     "Params": {
       "Url": "mcp",
-      // Empty = any logged in user (an API key can be used: "Authorization: Bearer <key>")
-      "Auth": "",
+      // "service" = API keys with the "service" token ("Authorization: Bearer <key>") and users with the "debug" or "dev" token (empty = any logged in user, but no API keys)
+      "Auth": "service",
       // How long generated files are available at "/mcp/data/..." (kept in memory)
       "DataLifetimeMinutes": 60,
       // Long tool calls (ex: video generation) are streamed as server sent events with a keep alive every KeepAliveSeconds

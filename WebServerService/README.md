@@ -30,7 +30,7 @@ The executable only contains the entry point; everything else is the SysWeaver w
 - [`WebServerService.Services.json`](WebServerService.Services.json) — the service manifest (copied to the output folder)
 - [`WebServerService.csproj`](WebServerService.csproj) — the project and its SysWeaver references
 
-The project, executable and manifest are named like the folder (`WebServerService`); the OS service name (`WebServiceServer`) and the users file (`C:\Keys\WebServiceServer_Users.txt`) keep their old name, so an existing installation keeps its data and keys (reinstall the service: the executable name changed).
+The project, executable and manifest are named like the folder (`WebServerService`); the OS service name is `WebServiceServer` and the users file `C:\Keys\WebServiceServer_Users.txt`. An installation registered with another executable name must be reinstalled (its data and keys are kept).
 
 ## Using it
 

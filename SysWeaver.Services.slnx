@@ -13,6 +13,7 @@
     <Project Path="../SysWeaver/SysWeaver.AI.LlmTranslator/SysWeaver.AI.LlmTranslator.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI.McpService/SysWeaver.AI.McpService.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI.OpenAI/SysWeaver.AI.OpenAI.csproj" />
+    <Project Path="../SysWeaver/SysWeaver.AI.Tools/SysWeaver.AI.Tools.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI/SysWeaver.AI.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AspHttpServer/SysWeaver.AspHttpServer.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Auth.Core/SysWeaver.Auth.Core.csproj" />
@@ -148,6 +149,7 @@
     <Project Path="../SysWeaver/_external/simplestack.orm/src/SimpleStack.Orm/SimpleStack.Orm.csproj" />
   </Folder>
   <Project Path="../SysWeaver.Temp/SysWeaver.MicroService.Fenrir/SysWeaver.MicroService.Fenrir.csproj" />
+  <Project Path="../SysWeaver.Temp/SysWeaver.PortScan/SysWeaver.PortScan.csproj" />
   <Project Path="ComfyUiService/ComfyUiService.csproj" />
   <Project Path="ExchangeRateService/ExchangeRateService.csproj" />
   <Project Path="FakeEmailService/FakeEmailService.csproj" />
