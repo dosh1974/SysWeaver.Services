@@ -33,6 +33,7 @@
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.Media\SysWeaver.MicroService.Media.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.MySqlAudit\SysWeaver.MicroService.MySqlAudit.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.NetHttpServer\SysWeaver.MicroService.NetHttpServer.csproj" />
+    <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.PassKey\SysWeaver.MicroService.PassKey.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.ServerManager\SysWeaver.MicroService.ServerManager.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroServices.Log\SysWeaver.MicroServices.Log.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroServices.ServiceManager\SysWeaver.MicroServices.ServiceManager.csproj" />

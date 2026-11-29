@@ -28,7 +28,7 @@ The executable only contains the entry point; the functionality comes from [SysW
 
 ## Key features
 
-- `GoogleAiService` (Google Gemini, key in `C:\Keys\GoogleGemini.txt`, 300 s network time out) and `LlmTranslator` (low, medium and high quality model names: `gemini-3.1-flash-lite-preview` / `gemini-3.1-pro-preview`; the manifest contains commented alternatives for OpenAI, Cerebras, older Gemini models and a local model)
+- `GoogleAiService` (Google Gemini, key in `C:\Keys\GoogleGemini.txt`, 300 s network time out) and `LlmTranslator` (low, medium and high quality model names: `gemini-3.1-flash-lite-preview` / `gemini-3.1-pro-preview`; the manifest contains commented alternatives for OpenAI, Cerebras, other Gemini models and a local model)
 - `TranslatorDbCacheService` (MySQL, `C:\Keys\MySql.txt`), `TranslatorApiService` (the remote translator API) and `TranslatorDebugService`
 - Authentication with `SimpleAuthorizer` (users in `C:\Keys\TranslationUsers.txt`, `AllowBasicAuth` is false, so only API keys can use header auth, and they get the `Service` token), `AuthManagerService` and `LoginService`
 - The standard web UI services (`StaticDataHttpServerService`, `ApiHttpServerService`, `IconHttpServerService`, `ExploreHttpServerService`, `WebMenuService`, `TypeService`, `IsoDataService`) and `MySqlApiAuditService` (`Translations` schema)

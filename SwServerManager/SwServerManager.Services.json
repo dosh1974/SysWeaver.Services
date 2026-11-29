@@ -17,11 +17,7 @@
   {
     "Type": "SysWeaver.Serialization.SysWeaverJsonSerializer, SysWeaver.Serialization.SwJson"
   },
-  /*
-  {
-    "Type": "SysWeaver.Compression.CompZstdSharp, SysWeaver.Compression.ZstdSharp"
-  },
-  */
+
   {
     "Type": "SysWeaver.Auth.SimpleAuthorizer, SysWeaver.Auth.Core",
     "Params": {
@@ -205,6 +201,8 @@
   },
 
 
+
+
   /*  {
     "Type": "SysWeaver.Security.AcmeCertificateProvider, SysWeaver.Security.Acme",
     "Params": {
@@ -212,8 +210,13 @@
       "DomainName": ""
     }
   },
-  */
 
+  {
+    "Type": "SysWeaver.MicroService.PassKeyService, SysWeaver.MicroService.PassKey"
+  },
+
+
+  */
 
   {
     "Type": "SysWeaver.MicroService.FolderSyncService, SysWeaver.MicroService.FolderSync",

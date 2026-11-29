@@ -1,0 +1,11 @@
+<Project>
+  <!-- Publishing only overwrites files that are older than the new file ("preserve newest"). A file that was ReadyToRun compiled by an earlier
+       publish has the time of that publish, so it's newer than the file of a later .NET version that comes precompiled from the runtime pack,
+       and the old version stayed in the publish folder: System.Diagnostics.EventLog.dll 10 in a .NET 11 publish, the Windows service didn't
+       start (error 1053), but "debug" worked since only the service uses that assembly. So always overwrite. -->
+  <Target Name="AlwaysOverwritePublishedFiles" BeforeTargets="_ComputeResolvedFilesToPublishTypes">
+    <ItemGroup>
+      <ResolvedFileToPublish Update="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.CopyToPublishDirectory)' == 'PreserveNewest'" CopyToPublishDirectory="Always" />
+    </ItemGroup>
+  </Target>
+</Project>
