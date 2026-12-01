@@ -27,6 +27,7 @@
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.HttpServer\SysWeaver.MicroService.HttpServer.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.MySqlAudit\SysWeaver.MicroService.MySqlAudit.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.NetHttpServer\SysWeaver.MicroService.NetHttpServer.csproj" />
+    <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.PassKey\SysWeaver.MicroService.PassKey.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.TranslationDbCache\SysWeaver.MicroService.TranslationDbCache.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroService.Translation\SysWeaver.MicroService.Translation.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.MicroServices.Log\SysWeaver.MicroServices.Log.csproj" />
