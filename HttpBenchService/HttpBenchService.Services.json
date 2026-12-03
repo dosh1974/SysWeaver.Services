@@ -34,7 +34,8 @@
   },
 
   {
-    "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer"
+    "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
+    "Params": { "CaseSensitive": true }
   },
 
   {

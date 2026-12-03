@@ -34,6 +34,7 @@
   {
     "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
     "Params": {
+      "CaseSensitive": true,
       "Folders": [
         {
           "DiscFolder": "D:\\SysWeaver\\SysWeaver.Chat\\srcWeb",

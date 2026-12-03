@@ -36,8 +36,10 @@
   },
 
   {
-    "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer"
-    /*    "Params": {
+    "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
+    "Params": {
+      "CaseSensitive": true
+      /*,
       "Folders": [
         {
           "DiscFolder": "../../../srcWeb",
@@ -45,8 +47,8 @@
           "ClientCacheDuration": 0,
           "RequestCacheDuration": 0
         }
-      ]
-    }*/
+      ]*/
+    }
   },
 
   {

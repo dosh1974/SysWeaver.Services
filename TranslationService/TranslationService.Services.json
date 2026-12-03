@@ -38,6 +38,7 @@
   {
     "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
     "Params": {
+      "CaseSensitive": true,
       "CacheSeconds": 60,
       "Folders": [
         {

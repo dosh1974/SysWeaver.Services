@@ -51,6 +51,7 @@
   {
     "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
     "Params": {
+      "CaseSensitive": true,
 
       "Folders": [
         {
@@ -99,6 +100,18 @@
 
         {
           "DiscFolder": "D:\\SysWeaver\\SysWeaver.MicroService.Auth\\srcWeb",
+          "WebFolder": "",
+          "ClientCacheDuration": 0,
+          "RequestCacheDuration": 0
+        },
+        {
+          "DiscFolder": "D:\\SysWeaver\\SysWeaver.Auth.Core\\srcWeb",
+          "WebFolder": "",
+          "ClientCacheDuration": 0,
+          "RequestCacheDuration": 0
+        },
+        {
+          "DiscFolder": "D:\\SysWeaver\\SysWeaver.MicroService.PassKey\\srcWeb",
           "WebFolder": "",
           "ClientCacheDuration": 0,
           "RequestCacheDuration": 0
@@ -211,12 +224,13 @@
     }
   },
 
+
+  */
+
   {
     "Type": "SysWeaver.MicroService.PassKeyService, SysWeaver.MicroService.PassKey"
   },
 
-
-  */
 
   {
     "Type": "SysWeaver.MicroService.FolderSyncService, SysWeaver.MicroService.FolderSync",
