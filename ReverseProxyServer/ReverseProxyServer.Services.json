@@ -79,7 +79,12 @@
   */
 
   {
-    "Type": "SysWeaver.ReverseProxy.ReverseProxyServer, SysWeaver.ReverseProxy",
+    "Type": "SysWeaver.Net.RedirectHttpServerModule, SysWeaver.HttpServer"
+  },
+
+
+  {
+    "Type": "SysWeaver.ReverseProxy.ReverseProxyServer, SysWeaver.ReverseProxy"
 
   },
 
