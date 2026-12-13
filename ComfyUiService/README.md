@@ -42,7 +42,7 @@ The executable only contains the entry point. The manifest is the [WebServerServ
 
 - [`ComfyUiServiceProgram.cs`](ComfyUiServiceProgram.cs) — the entry point: `ServiceHost.Run` with service name `ComfyUiService`, no elevation needed
 - [`ComfyUiService.Services.json`](ComfyUiService.Services.json) — the service manifest (copied to the output folder)
-- [`ComfyUiService.csproj`](ComfyUiService.csproj) — the project and its SysWeaver references
+- [`ComfyUiService.csproj`](ComfyUiService.csproj) — the project and its SysWeaver references; copies the workflows in `D:\ComfuUiWorkflowsAPI` to `ComfyUiWorkflows` in the output
 
 ## Using it
 
@@ -62,7 +62,9 @@ The ComfyUI client in the manifest:
 }
 ```
 
-`CredFile` is an optional api key (sent as an `Authorization` header, only needed if ComfyUI is behind an authenticating proxy; ignored when the file doesn't exist). `WorkflowFolder` holds the workflows used by `RunWorkflow`, all `*.json` files in `TaskWorkflowFolders` are analyzed and used by the task methods.
+`CredFile` is an optional api key (sent as an `Authorization` header, only needed if ComfyUI is behind an authenticating proxy; ignored when the file doesn't exist). `WorkflowFolder` holds the workflows used by `RunWorkflow`, all `*.json` files in `TaskWorkflowFolders` are analyzed and used by the task methods (a workflow with the same name in a later folder replaces the earlier one).
+
+The build copies the workflows in `D:\ComfuUiWorkflowsAPI` (when that folder exists) to `ComfyUiWorkflows` in the output and publish folders, so they are deployed with the service.
 
 ## Limitations and considerations
 
