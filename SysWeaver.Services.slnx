@@ -6,6 +6,7 @@
   </Configurations>
   <Folder Name="/_SysWeaver/">
     <Project Path="../SysWeaver/SysWeaver.AI.Anthropic/SysWeaver.AI.Anthropic.csproj" />
+    <Project Path="../SysWeaver/SysWeaver.AI.ChatMcp/SysWeaver.AI.ChatMcp.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI.ComfyUi/SysWeaver.AI.ComfyUi.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI.Google/SysWeaver.AI.Google.csproj" />
     <Project Path="../SysWeaver/SysWeaver.AI.HostService/SysWeaver.AI.HostService.csproj" />
@@ -50,10 +51,10 @@
     <Project Path="../SysWeaver/SysWeaver.Map/SysWeaver.Map.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Math/SysWeaver.Math.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Audio/SysWeaver.Media.Audio.csproj" />
+    <Project Path="../SysWeaver/SysWeaver.Media.Font/SysWeaver.Media.Font.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Png/SysWeaver.Media.Png.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Psd/SysWeaver.Media.Psd.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Shader/SysWeaver.Media.Shader.csproj" />
-    <Project Path="../SysWeaver/SysWeaver.Media.Font/SysWeaver.Media.Font.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Svg/SysWeaver.Media.Svg.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media.Video/SysWeaver.Media.Video.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Media/SysWeaver.Media.csproj" />
@@ -130,9 +131,9 @@
     <Project Path="../SysWeaver/Db/SysWeaver.Db/SysWeaver.Db.csproj" />
   </Folder>
   <Folder Name="/_SysWeaver/Internet/">
+    <Project Path="../SysWeaver/Internet/SysWeaver.Browser.Playwright/SysWeaver.WebBrowser.Playwright.csproj" />
     <Project Path="../SysWeaver/Internet/SysWeaver.WebBrowser.Cef/SysWeaver.WebBrowser.Cef.csproj" />
     <Project Path="../SysWeaver/Internet/SysWeaver.WebBrowser.WebView2/SysWeaver.WebBrowser.WebView2.csproj" />
-    <Project Path="../SysWeaver/Internet/SysWeaver.Browser.Playwright/SysWeaver.WebBrowser.Playwright.csproj" />
   </Folder>
   <Folder Name="/_SysWeaver/Platform/">
     <Project Path="../SysWeaver/Platform/SysWeaver.Common.Linux/SysWeaver.Common.Linux.csproj" />
