@@ -1,0 +1,169 @@
+[
+
+  {
+    "Type": "SysWeaver.MicroService.FileLogService, SysWeaver.MicroServices.Log"
+  },
+
+  {
+    "Type": "SysWeaver.Serialization.SysWeaverJsonSerializer, SysWeaver.Serialization.SwJson"
+  },
+
+  // Users are defined in the file as "user:password:tokens:domain", one per line (the password can be a SCRAM verifier, see the "Generate password hash" debug page).
+  // Give the "Blender" token to users that may execute Python code in Blender (BlenderService CodeAuth).
+  {
+    "Type": "SysWeaver.Auth.SimpleAuthorizer, SysWeaver.Auth.Core",
+    "Params": {
+      "Location": "$(KeyFolder)/AiChat_Users.txt",
+      // Users may also authenticate using basic auth (ex: from scripts), not only API keys
+      "AllowBasicAuth": true
+    }
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.AuthManagerService, SysWeaver.MicroService.Auth"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.LoginService, SysWeaver.MicroService.Auth"
+  },
+
+  // The BlenderService adds its output folders ("blender/files") to this module
+  {
+    "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
+    "Params": {
+      "CaseSensitive": true,
+      "Folders": [
+      ]
+    }
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.StaticDataHttpServerService, SysWeaver.MicroService.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.ApiHttpServerService, SysWeaver.MicroService.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.IconHttpServerService, SysWeaver.MicroService.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.ExploreHttpServerService, SysWeaver.MicroService.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.WebMenuService, SysWeaver.MicroService.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.TypeService, SysWeaver.MicroService.Edit"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.IsoDataService, SysWeaver.MicroService.Edit"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.FileUploaderService, SysWeaver.MicroService.FileUploader"
+  },
+
+  // Files created by the AI tools are stored here (private to the user)
+  {
+    "Type": "SysWeaver.MicroService.UserStorageService, SysWeaver.MicroService.UserStorage",
+    "Params": {
+      "UploadPrivate": {
+        "MaxFileSize": 26214400
+      }
+    }
+  },
+
+  {
+    "Type": "SysWeaver.Chat.ChatService, SysWeaver.Chat"
+  },
+
+  {
+    "Type": "SysWeaver.AI.KeyValueStorageAiMemory, SysWeaver.AI"
+  },
+
+  {
+    "Type": "SysWeaver.AI.OpenAiService, SysWeaver.AI.OpenAI",
+    "Params": {
+      "CredFile": "$(KeyFolder)/OpenAI.txt",
+      "DefaultChatModel": "gpt-6-luna",
+      "DefaultReasoning": "Low"
+    }
+  },
+
+  // Headless Blender processes and the AI tools that use them
+  {
+    "Type": "SysWeaver.AI.BlenderService, SysWeaver.AI.Blender",
+    "Params": {
+      // null = the newest installed Blender
+      "BlenderExe": null,
+      // Max number of Blender operations at the same time (one Blender process each)
+      "MaxConcurrent": 2,
+      "OperationTimeoutSeconds": 600,
+      // Stop Blender processes that have been idle this long
+      "IdleTimeoutSeconds": 300,
+      // "" = any logged in user
+      "Auth": "",
+      // Executing Python code can do anything the service process can, only for trusted users
+      "CodeAuth": "Blender,Debug",
+      // Without a user storage (or a logged in user) files are stored in the app folders and served here
+      "OutputWebFolder": "blender/files",
+      "OutputAuth": "",
+      // Output files and scenes not accessed for this many days are deleted
+      "MaxAgeDays": 90
+    }
+  },
+
+  // A private AI chat for every logged in user, with the Blender tools
+  {
+    "Type": "SysWeaver.AI.UserAiChatService, SysWeaver.AI.UserChat",
+    "Params": {
+      "ChatName": "AiChat",
+      "AgentName": "Blender AI",
+      "ToolServices": [ "BlenderService" ],
+      "SystemPrompt": "You are a 3D artist assistant with access to a headless Blender 5 through the Blender tools. Every chat has its own Blender scene, kept between your tool calls; a new scene is the Blender default scene (a cube, a camera and a light). Coordinates are in meters and Z is up.\nWork step by step: inspect the scene (BlenderGetSceneInfo) before changing it, build with the object and material tools, and use BlenderExecuteCode (Python, bpy) for anything else (modeling, modifiers, geometry nodes, animation, lighting, world settings). Executed code runs headless: there is no viewport or screen context, prefer bpy.data and direct property access over bpy.ops.\nRender previews with EEVEE at a moderate resolution (ex: 1024x768) and show the rendered image to the user as a markdown image (![description](url)). Check your renders and fix problems you see (framing, lighting, materials) before presenting the result. Give the user links to exported files.\nUse markdown in your answers.",
+      "Welcome": "Hi ${User}! I can build, render and export 3D scenes using Blender. Your scene starts as the Blender default scene (a cube, a camera and a light), tell me what to make."
+    }
+  },
+
+  {
+    "Type": "SysWeaver.Security.LanCertificateProvider, SysWeaver.Security"
+  },
+
+  /*
+  {
+    "Type": "SysWeaver.Security.AcmeCertificateProvider, SysWeaver.Security.Acme",
+    "Params": {
+      "Email": "yourname@yourdomain",
+      "DomainName": "aichat.sysweaver.com"
+    }
+  },
+  */
+
+  {
+    "Type": "SysWeaver.Security.FirewallHandler, SysWeaver.HttpServer"
+  },
+
+  {
+    "Type": "SysWeaver.MicroService.NetHttpServerService, SysWeaver.MicroService.NetHttpServer",
+    "Params": {
+      "ListenOn": [
+        {
+          "Prefix": "http://localhost:8194/",
+          "AddToFirewall": false
+        },
+        {
+          "Prefix": "https://*",
+          "AddToFirewall": true,
+          "Certificate": "*"
+        }
+      ]
+    }
+  }
+
+]

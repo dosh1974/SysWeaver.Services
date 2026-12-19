@@ -34,6 +34,7 @@ The shipped manifests are the author's own configurations (key files in `C:\Keys
 
 | Service | Summary |
 |---|---|
+| [AiChatService](AiChatService/README.md) | AI chat server: a private AI chat for every logged in user, with tools that model, render and export 3D scenes using Blender, behind an authenticated HTTPS web UI. |
 | [ComfyUiService](ComfyUiService/README.md) | ComfyUI media server: web API's that create images, videos, music, speech and sounds using ComfyUI workflows, also served as MCP tools, behind an authenticated HTTPS web UI. |
 | [ExchangeRateService](ExchangeRateService/README.md) | Stand-alone exchange rate server: hosts SysWeaver.ExchangeRate with fixer.io and exchangeratesapi.io sources behind an authenticated HTTPS web UI and API. |
 | [FakeEmailService](FakeEmailService/README.md) | Stand-alone fake email server for development and testing: hosts SysWeaver.Email.Fake and its web inbox behind an authenticated HTTPS web UI. |
@@ -50,7 +51,7 @@ The shipped manifests are the author's own configurations (key files in `C:\Keys
 ## PLATFORM
 - All projects target **.NET 11** (`net11.0`) with runtime async (`<Features>runtime-async=on</Features>`).
 - Each project has a folder publish profile `Properties/PublishProfiles/FolderProfile.pubxml` producing a self-contained **win-x64** build in `bin\publish\...`; `SwServerManager` also has a **linux-x64** profile. `ExchangeRateService`, `IpLocationService` and `TranslationService` set `RuntimeIdentifiers` to `win-x64` only.
-- `ComfyUiService`, `ExchangeRateService`, `FakeEmailService`, `FakeTextService`, `HttpBenchService`, `IpLocationService`, `SwServerManager` and `WebServerService` reference both the Windows and the Unix (systemd / SysVinit) service host factories; `ReverseProxyClient`, `ReverseProxyServer`, `SwLanCertManager` and `TranslationService` only reference the Windows one, so they can only be installed as Windows services.
+- `AiChatService`, `ComfyUiService`, `ExchangeRateService`, `FakeEmailService`, `FakeTextService`, `HttpBenchService`, `IpLocationService`, `SwServerManager` and `WebServerService` reference both the Windows and the Unix (systemd / SysVinit) service host factories; `ReverseProxyClient`, `ReverseProxyServer`, `SwLanCertManager` and `TranslationService` only reference the Windows one, so they can only be installed as Windows services.
 
 ## BUILD  
 Building requires that the [SysWeaver](https://github.com/dosh1974/SysWeaver) repository is cloned to the same folder as the [SysWeaver.Services](https://github.com/dosh1974/SysWeaver.Services) repository:  
