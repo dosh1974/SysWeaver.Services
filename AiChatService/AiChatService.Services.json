@@ -91,7 +91,6 @@
     "Type": "SysWeaver.AI.OpenAiService, SysWeaver.AI.OpenAI",
     "Params": {
       "CredFile": "$(KeyFolder)/OpenAI.txt",
-      "DefaultChatModel": "gpt-6-luna",
       "DefaultReasoning": "Low"
     }
   },
