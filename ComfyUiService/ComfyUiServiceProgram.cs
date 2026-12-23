@@ -12,7 +12,7 @@ namespace ComfyUiService
                 Name = "ComfyUiService",
                 NeedToRunElevated = false,
                 DisplayName = "SysWeaver - ComfyUI",
-                Description = "Web API's for creating images, videos, music, speech, sounds and 3D models using ComfyUI workflows.",
+                Description = "Web API's for creating images, svg images, videos, music, speech, sounds and 3D models using ComfyUI workflows.",
             });
         }
     }

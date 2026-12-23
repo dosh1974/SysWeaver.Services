@@ -2,7 +2,7 @@
 
 [⬆ SysWeaver.Services overview](../README.md)
 
-> ComfyUI media server: web API's (and MCP tools) that create images, videos, music, speech, sounds and 3D models using ComfyUI workflows, behind an authenticated HTTPS web UI.
+> ComfyUI media server: web API's (and MCP tools) that create images, svg images, videos, music, speech, sounds and 3D models using ComfyUI workflows, behind an authenticated HTTPS web UI.
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## Purpose
 
-Exposes the task methods of [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md) (`TextToImage`, `ImagesToImage`, `TextToVideo`, `ImagesToVideo`, `TextToMusic`, `TextToSpeech`, `TextToSound` and `ImagesTo3D`) as web API's and as MCP tools, so that other services, clients and AI agents can create media without knowing anything about the ComfyUI workflows. Drop API format workflows in a workflow folder: they are analyzed at start up and the first one (alphabetically) of each kind is the default.
+Exposes the task methods of [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md) (`TextToImage`, `ImagesToImage`, `TextToVideo`, `ImagesToVideo`, `TextToMusic`, `TextToSpeech`, `TextToSound`, `ImagesTo3D` and `ImageToSvg`) as web API's and as MCP tools, so that other services, clients and AI agents can create media without knowing anything about the ComfyUI workflows. Drop API format workflows in a workflow folder: they are analyzed at start up and the first one (alphabetically) of each kind is the default.
 
 ## How it fits into SysWeaver
 
@@ -27,7 +27,7 @@ flowchart LR
 The executable only contains the entry point. The manifest is the [WebServerService](../WebServerService/README.md) one (plus `MediaService`), extended with three services registered before the http server:
 
 - `ComfyUiService` ([SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md)): the ComfyUI client; the workflows in `TaskWorkflowFolders` are loaded and analyzed
-- `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`, `model/gltf-binary`), plus the loaded workflows (`GetWorkflowNames`, `GetDefaultWorkflows`, the *ComfyUI workflows* table)
+- `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`, `model/gltf-binary`, `image/svg+xml`), plus the loaded workflows (`GetWorkflowNames`, `GetDefaultWorkflows`, the *ComfyUI workflows* table)
 - `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the web API's of `ComfyUiApiService`
 
 ## Key features

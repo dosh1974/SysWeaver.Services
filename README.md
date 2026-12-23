@@ -35,7 +35,7 @@ The shipped manifests are the author's own configurations (key files in `C:\Keys
 | Service | Summary |
 |---|---|
 | [AiChatService](AiChatService/README.md) | AI chat server: a private AI chat for every logged in user, with tools that model, render and export 3D scenes using Blender, behind an authenticated HTTPS web UI. |
-| [ComfyUiService](ComfyUiService/README.md) | ComfyUI media server: web API's that create images, videos, music, speech and sounds using ComfyUI workflows, also served as MCP tools, behind an authenticated HTTPS web UI. |
+| [ComfyUiService](ComfyUiService/README.md) | ComfyUI media server: web API's that create images, svg images, videos, music, speech, sounds and 3D models using ComfyUI workflows, also served as MCP tools, behind an authenticated HTTPS web UI. |
 | [ExchangeRateService](ExchangeRateService/README.md) | Stand-alone exchange rate server: hosts SysWeaver.ExchangeRate with fixer.io and exchangeratesapi.io sources behind an authenticated HTTPS web UI and API. |
 | [FakeEmailService](FakeEmailService/README.md) | Stand-alone fake email server for development and testing: hosts SysWeaver.Email.Fake and its web inbox behind an authenticated HTTPS web UI. |
 | [FakeTextService](FakeTextService/README.md) | Stand-alone fake text message server for development and testing: hosts SysWeaver.TextMessage.Fake with a web UI behind an authenticated HTTPS server. |
