@@ -12,7 +12,7 @@ namespace AiChatService
                 Name = "AiChatService",
                 NeedToRunElevated = false,
                 DisplayName = "SysWeaver - AI chat",
-                Description = "A private AI chat for every logged in user, with tools that use Blender (modeling, rendering and exporting 3D scenes).",
+                Description = "A private AI chat for every logged in user, with tools that use Blender (modeling, rendering and exporting 3D scenes) and a web browser.",
             });
         }
     }
