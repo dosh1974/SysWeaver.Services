@@ -91,6 +91,7 @@
     <Project Path="../SysWeaver/SysWeaver.MicroServices/SysWeaver.MicroServices.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Minifier.Svg/SysWeaver.Minifier.Svg.csproj" />
     <Project Path="../SysWeaver/SysWeaver.NetHttpServer/SysWeaver.NetHttpServer.csproj" />
+    <Project Path="../SysWeaver/SysWeaver.OsApplication/SysWeaver.OsApplication.csproj" />
     <Project Path="../SysWeaver/SysWeaver.OsServices/SysWeaver.OsServices.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Remote.Connection/SysWeaver.Remote.Connection.csproj" />
     <Project Path="../SysWeaver/SysWeaver.Remote.Services/SysWeaver.Remote.Services.csproj" />
@@ -134,13 +135,15 @@
     <Project Path="../SysWeaver/Db/SysWeaver.Db/SysWeaver.Db.csproj" />
   </Folder>
   <Folder Name="/_SysWeaver/Internet/">
-    <Project Path="../SysWeaver/Internet/SysWeaver.Browser.Playwright/SysWeaver.WebBrowser.Playwright.csproj" />
+    <Project Path="../SysWeaver/Internet/SysWeaver.WebBrowser.Playwright/SysWeaver.WebBrowser.Playwright.csproj" />
     <Project Path="../SysWeaver/Internet/SysWeaver.WebBrowser.Cef/SysWeaver.WebBrowser.Cef.csproj" />
     <Project Path="../SysWeaver/Internet/SysWeaver.WebBrowser.WebView2/SysWeaver.WebBrowser.WebView2.csproj" />
   </Folder>
   <Folder Name="/_SysWeaver/Platform/">
     <Project Path="../SysWeaver/Platform/SysWeaver.Common.Linux/SysWeaver.Common.Linux.csproj" />
     <Project Path="../SysWeaver/Platform/SysWeaver.Common.Windows/SysWeaver.Common.Windows.csproj" />
+    <Project Path="../SysWeaver/Platform/SysWeaver.OsApplication.Linux/SysWeaver.OsApplication.Linux.csproj" />
+    <Project Path="../SysWeaver/Platform/SysWeaver.OsApplication.Win32NT/SysWeaver.OsApplication.Win32NT.csproj" />
     <Project Path="../SysWeaver/Platform/SysWeaver.OsServices.ServiceHostFactoryUnix/SysWeaver.OsServices.ServiceHostFactoryUnix.csproj" />
     <Project Path="../SysWeaver/Platform/SysWeaver.OsServices.ServiceHostFactoryWin32NT/SysWeaver.OsServices.ServiceHostFactoryWin32NT.csproj" />
   </Folder>
@@ -155,6 +158,9 @@
     <Project Path="../SysWeaver/Serialization/SysWeaver.Serialization.SwBinary/SysWeaver.Serialization.SwBinary.csproj" />
     <Project Path="../SysWeaver/Serialization/SysWeaver.Serialization.SwJson/SysWeaver.Serialization.SwJson.csproj" />
     <Project Path="../SysWeaver/Serialization/SysWeaver.Serialization.Utf8Json/SysWeaver.Serialization.Utf8Json.csproj" />
+  </Folder>
+  <Folder Name="/Apps/">
+    <Project Path="Apps/WebServerApp/WebServerApp.csproj" />
   </Folder>
   <Project Path="../SysWeaver.Temp/SysWeaver.MicroService.Fenrir/SysWeaver.MicroService.Fenrir.csproj" />
   <Project Path="../SysWeaver.Temp/SysWeaver.PortScan/SysWeaver.PortScan.csproj" />

@@ -17,7 +17,11 @@ $root = (Get-Location).Path
 
 $failed = @()
 $built = @()
-$projects = Get-ChildItem -LiteralPath $root -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'Properties\PublishProfiles\FolderProfile.pubxml') }
+# The services (top level folders) and the desktop applications (Apps\*)
+$appsDir = Join-Path $root 'Apps'
+$folders = @(Get-ChildItem -LiteralPath $root -Directory)
+if (Test-Path -LiteralPath $appsDir) { $folders += Get-ChildItem -LiteralPath $appsDir -Directory }
+$projects = $folders | Where-Object { Test-Path (Join-Path $_.FullName 'Properties\PublishProfiles\FolderProfile.pubxml') }
 foreach ($p in $projects)
 {
     $name = $p.Name
