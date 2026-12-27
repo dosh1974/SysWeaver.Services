@@ -93,7 +93,12 @@
   {
     "Type": "SysWeaver.AI.ComfyUiService, SysWeaver.AI.ComfyUi",
     "Params": {
-      "EndPoint": "http://192.168.1.112:8188",
+      "AdditionalServers": [
+        {
+          "EndPoint": "http://192.168.1.112:8188"
+        }
+      ],
+      "EndPoint": "http://127.0.0.1:8188",
       // Optional api key (sent as an "Authorization" header, ex: when ComfyUI is behind an authenticating proxy), not required if the file doesn't exist
       "CredFile": "$(KeyFolder)/ComfyUi.txt",
       // Workflows used by RunWorkflow (API format json files)
@@ -112,6 +117,20 @@
     "Params": {
       // "service" = API keys with the "service" token and users with the "debug" or "dev" token (empty = any logged in user, but no API keys)
       "Auth": "service"
+    }
+  },
+
+  // Keeps values per user (encrypted, in files on this computer): the history of the Create page (settings and stats, no files). Must be before it, remove to not keep any history
+  {
+    "Type": "SysWeaver.BasicUserStore, SysWeaver.Storage"
+  },
+
+  // The Create page ("Create" in the menu of logged in users): select a workflow, fill in a form and create an image, video, sound etc
+  {
+    "Type": "SysWeaver.AI.ComfyUiCreateService, SysWeaver.AI.ComfyUi",
+    "Params": {
+      // Empty = any logged in user (but no API keys), else comma separated tokens where at least one is required
+      "Auth": ""
     }
   },
 
@@ -135,11 +154,6 @@
         }
       ]
     }
-  },
-
-  // Add the create web page
-  {
-    "Type": "SysWeaver.AI.ComfyUiCreateService, SysWeaver.AI.ComfyUi"
   },
 
   {

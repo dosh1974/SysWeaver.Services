@@ -17,6 +17,8 @@ Exposes the task methods of [SysWeaver.AI.ComfyUi](https://github.com/dosh1974/S
 
 ```mermaid
 flowchart LR
+  User["logged in user"] --> Create["ComfyUiCreateService<br/>the Create page"]
+  Create --> Comfy
   Client["browser / service"] --> Api["ComfyUiApiService<br/>Api/comfyui/..."]
   Agent["MCP client"] --> Mcp["McpService<br/>/mcp"]
   Mcp --> Api
@@ -24,14 +26,17 @@ flowchart LR
   Comfy --> Server["ComfyUI server<br/>with ComfyUI-Connect"]
 ```
 
-The executable only contains the entry point. The manifest is the [WebServerService](../WebServerService/README.md) one (plus `MediaService`), extended with three services registered before the http server:
+The executable only contains the entry point. The manifest is the [WebServerService](../WebServerService/README.md) one (plus `MediaService`), extended with five services registered before the http server:
 
 - `ComfyUiService` ([SysWeaver.AI.ComfyUi](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.ComfyUi/README.md)): the ComfyUI client; the workflows in `TaskWorkflowFolders` are loaded and analyzed
 - `ComfyUiApiService`: the web API's (`Api/comfyui/TextToImage` etc), each returns the created file with its own mime type (ex: `image/png`, `video/mp4`, `audio/flac`, `model/gltf-binary`, `image/svg+xml`), plus the loaded workflows (`GetWorkflowNames`, `GetDefaultWorkflows`, the *ComfyUI workflows* table)
-- `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the web API's of `ComfyUiApiService`
+- `BasicUserStore` ([SysWeaver.Storage](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.Storage/README.md)): keeps the *Create* history of each user, encrypted in files on this computer
+- `ComfyUiCreateService`: the *Create* page and its web API's (`Api/comfyui/create/...`)
+- `McpService` ([SysWeaver.AI.McpService](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.AI.McpService/README.md)): an MCP end point at `/mcp` that exposes the web API's of `ComfyUiApiService` (with several ComfyUI servers `GetServers` lists them and `ServerIndex` asks for one)
 
 ## Key features
 
+- The *Create* page, in the menu of every logged in user (`Auth` of `ComfyUiCreateService` = ""; API keys can't use it): select a workflow, fill in a form with presets, view, download or show the result in full screen, and go back to earlier results. The creations run on the server, so the page can be refreshed or left while they run. The settings and stats of the last 50 creations of each user are kept, the created files in memory for at most 24 hours (`KeepFilesHours`, `KeepFilesMb`)
 - Media creation web API's, one per ComfyUI task type, with the auth of `ComfyUiApiService` (`Auth` = "service": API keys with the `service` token and users with the `debug` or `dev` token)
 - MCP end point `/mcp` (`Auth` = "service", as above; an API key is sent as `Authorization: Bearer <key>`); generated files are returned as urls under `/mcp/data/...` (`ProxyData`, kept in memory for `DataLifetimeMinutes` = 60) and long tool calls (ex: video generation) are streamed as server sent events with a keep alive every 15 seconds
 - Authentication with `SimpleAuthorizer` (users in `$(KeyFolder)/ComfyUi_Users.txt`), `AuthManagerService` and `LoginService`

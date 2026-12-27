@@ -27,14 +27,18 @@ foreach ($p in $projects)
     $name = $p.Name
     $csproj = Join-Path $p.FullName "$name.csproj"
     $profile = Join-Path $p.FullName 'Properties\PublishProfiles\FolderProfile.pubxml'
-    $publishDir = ([xml](Get-Content -LiteralPath $profile -Raw)).Project.PropertyGroup.PublishDir
+    $settings = ([xml](Get-Content -LiteralPath $profile -Raw)).Project.PropertyGroup
+    $publishDir = $settings.PublishDir
+    # A project with several target frameworks can only be published for one of them: the one of the profile (dotnet doesn't read it from there)
+    $framework = @()
+    if ((Get-Content -LiteralPath $csproj -Raw) -match '<TargetFrameworks>') { $framework = @('-f', $settings.TargetFramework) }
     $src = [IO.Path]::GetFullPath((Join-Path $p.FullName $publishDir)).TrimEnd('\')
 
     Write-Host ''
     Write-Host "=== $name" -ForegroundColor Cyan
     # Start from a clean publish folder
     if (Test-Path -LiteralPath $src) { Remove-Item -LiteralPath $src -Recurse -Force }
-    & dotnet publish $csproj -c Release -p:PublishProfile=FolderProfile -nologo -v:minimal
+    & dotnet publish $csproj -c Release @framework -p:PublishProfile=FolderProfile -nologo -v:minimal
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $src))
     {
         Write-Host "    Publish FAILED!" -ForegroundColor Red

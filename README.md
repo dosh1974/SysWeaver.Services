@@ -72,6 +72,6 @@ All projects reference SysWeaver projects as `..\..\SysWeaver\...`, and the solu
 
 | Script | What it does |
 |---|---|
-| [`Build_All.bat`](Build_All.bat) | Publishes (`dotnet publish -c Release -p:PublishProfile=FolderProfile`) every project folder that has a `Properties\PublishProfiles\FolderProfile.pubxml`, into a clean publish folder, and lists the projects that built and failed. Nothing is deployed. It expects the project file to be named like its folder. Pass any argument to skip the pause. |
+| [`Build_All.bat`](Build_All.bat) | Publishes (`dotnet publish -c Release -p:PublishProfile=FolderProfile`, with `-f` and the framework of the profile for a project with several target frameworks) every project folder that has a `Properties\PublishProfiles\FolderProfile.pubxml`, into a clean publish folder, and lists the projects that built and failed. Nothing is deployed. It expects the project file to be named like its folder. Pass any argument to skip the pause. |
 | [`Build_SwServerManager.bat`](Build_SwServerManager.bat) | Publishes `SwServerManager` with the `WIndows_x64` profile. |
 | [`Clean_All.bat`](Clean_All.bat) | Cleans all projects using `..\SysWeaver\_tools\VsClean\VsClean.exe` ([VsClean](https://github.com/dosh1974/SysWeaver.Tools/blob/main/VsClean/README.md)); a full rebuild is needed afterwards. |
