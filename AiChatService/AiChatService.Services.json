@@ -27,12 +27,19 @@
     "Type": "SysWeaver.MicroService.LoginService, SysWeaver.MicroService.Auth"
   },
 
-  // The BlenderService adds its output folders ("blender/files") to this module
+  // The BlenderService adds its output folders ("blender/files") to this module.
+  // The web files of SysWeaver.AI.Mcp are served from disk (when the source folder exists): an edit only needs a browser refresh
   {
     "Type": "SysWeaver.Net.FileHttpServerModule, SysWeaver.HttpServer",
     "Params": {
       "CaseSensitive": true,
+      "CacheSeconds": 0,
       "Folders": [
+        {
+          "DiscFolder": "$(ExecutableDir)/../../../../../SysWeaver/SysWeaver.AI.Mcp/srcWeb",
+          "WebFolder": "",
+          "ClientCacheDuration": 0
+        }
       ]
     }
   },
@@ -87,6 +94,36 @@
     "Type": "SysWeaver.AI.KeyValueStorageAiMemory, SysWeaver.AI"
   },
 
+  // MCP servers: the temporary MCP servers of the users (where an external AI agent connects to answer the chats, see McpAiService).
+  // The main server ("/mcp") serves no service tools and only admins may use it.
+  {
+    "Type": "SysWeaver.AI.McpService, SysWeaver.AI.McpService",
+    "Params": {
+      "Url": "mcp",
+      "Auth": "Admin,Debug",
+      "StreamToolCalls": true,
+      "KeepAliveSeconds": 15,
+      // A user's server ends this long after its last request (and when the user logs out)
+      "TempServerLifetimeMinutes": 60
+    }
+  },
+
+  // (before the other AI services: the newest one is the default AI service, ex: of the UserAiChatService)
+  // An AI "provider" without a language model: an external AI agent (Claude Code, Codex, ...) answers the chats, their agents and the questions
+  // of their tools over MCP. Select the "MCP agent" model in the chat, start the MCP server in the chat menu (MCP agent) and connect the agent to it.
+  {
+    "Type": "SysWeaver.AI.McpAiService, SysWeaver.AI.Mcp",
+    "Params": {
+      // The users that may start an MCP server for their chats ("" = any logged in user)
+      "McpAuth": "",
+      // How long ChatNext waits for work before it returns Idle
+      "WaitSeconds": 45,
+      // A step that the agent took but didn't answer is given again after this long (ex: the agent's context was compacted)
+      "RedeliverSeconds": 180,
+      // A turn fails when no agent calls the MCP server for this long
+      "NoAgentTimeoutSeconds": 300
+    }
+  },
   {
     "Type": "SysWeaver.AI.OpenAiService, SysWeaver.AI.OpenAI",
     "Params": {

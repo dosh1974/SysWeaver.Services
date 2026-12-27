@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.Blender\SysWeaver.AI.Blender.csproj" />
+    <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.Mcp\SysWeaver.AI.Mcp.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.OpenAI\SysWeaver.AI.OpenAI.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.UserChat\SysWeaver.AI.UserChat.csproj" />
     <ProjectReference Include="..\..\SysWeaver\SysWeaver.AI.Web\SysWeaver.AI.Web.csproj" />
