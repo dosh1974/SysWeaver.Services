@@ -93,7 +93,7 @@
   {
     "Type": "SysWeaver.AI.ComfyUiService, SysWeaver.AI.ComfyUi",
     "Params": {
-      "EndPoint": "http://127.0.0.1:8188",
+      "EndPoint": "http://192.168.1.112:8188",
       // Optional api key (sent as an "Authorization" header, ex: when ComfyUI is behind an authenticating proxy), not required if the file doesn't exist
       "CredFile": "$(KeyFolder)/ComfyUi.txt",
       // Workflows used by RunWorkflow (API format json files)
@@ -135,6 +135,11 @@
         }
       ]
     }
+  },
+
+  // Add the create web page
+  {
+    "Type": "SysWeaver.AI.ComfyUiCreateService, SysWeaver.AI.ComfyUi"
   },
 
   {
