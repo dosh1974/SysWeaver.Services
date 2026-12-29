@@ -48,7 +48,7 @@ The executable only contains the entry point. The manifest holds:
 - A chat per user, created on login (menu "AI chat"), with the user's files in "My files"
 - Blender tools: scene info, create / modify / delete objects, materials, render (EEVEE, Cycles, Workbench), export (GLB, FBX, OBJ, STL, USD ...); `BlenderExecuteCode` (any Blender Python) only for users with the `Blender` or `Debug` token
 - Web browsing for `Admin` / `Debug` users: open and read pages, click, type, screenshots, popups, dialogs, downloads saved to the chat's files, and the `webbrowser` agent for longer tasks
-- An external AI agent instead of OpenAI: select the model "MCP agent" in the chat, chat menu > "MCP agent" starts the user's MCP server and shows its url, API key, a client configuration and a prompt; the agent loops on `ChatNext` / `ChatRespond` and the chat's tools (and agents) run here as the user
+- An external AI agent instead of OpenAI: select the model "MCP agent" in the chat, chat menu > "MCP agent" starts the user's MCP server and shows its url, API key, a client configuration and a prompt; the agent loops on `ChatNext` / `ChatRespond` and the chat's tools (and agents) run here as the user; it starts a subagent of its own for each agent of the chat, so they work in parallel
 - The Blender web API's under `Api/blender/` (ex: `GetStatus` for users with `Ops` or `Debug`)
 
 ## Key components
