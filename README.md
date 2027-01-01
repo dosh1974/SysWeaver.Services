@@ -24,7 +24,7 @@
 >         I move fast, refactor and break things regularly.  
 >         Use at your own risk!  
 
-# OVERVIEW
+# Overview
 
 Ready to run applications (services) built on the [SysWeaver](https://github.com/dosh1974/SysWeaver) framework.  
 Each one is a small executable whose `Main` calls `ServiceHost.Run` ([SysWeaver.OsServices](https://github.com/dosh1974/SysWeaver/blob/main/SysWeaver.OsServices/README.md)); what it does is declared in the service manifest `<Executable>.Services.json` next to the executable (an OS specific `<Executable>.Services.Windows.json` / `.Services.Linux.json` is used instead when present).  
@@ -54,13 +54,13 @@ Desktop applications (in `Apps`):
 |---|---|
 | [WebServerApp](Apps/WebServerApp/README.md) | The bare minimum web server as a desktop application (Windows and Linux): a window with an embedded browser (WebView2 / WebKitGTK) that shows a loading screen while the services load, then the web UI (on Windows served in process, no port is opened). |
 
-## PLATFORM
+## Platform
 - All projects target **.NET 11** (`net11.0`) with runtime async (`<Features>runtime-async=on</Features>`).
 - Each project has a folder publish profile `Properties/PublishProfiles/FolderProfile.pubxml` producing a self-contained **win-x64** build in `bin\publish\...`; `SwServerManager` also has a **linux-x64** profile. `ExchangeRateService`, `IpLocationService` and `TranslationService` set `RuntimeIdentifiers` to `win-x64` only.
 - `AiChatService`, `ComfyUiService`, `ExchangeRateService`, `FakeEmailService`, `FakeTextService`, `HttpBenchService`, `IpLocationService`, `SwServerManager` and `WebServerService` reference both the Windows and the Unix (systemd / SysVinit) service host factories; `ReverseProxyClient`, `ReverseProxyServer`, `SwLanCertManager` and `TranslationService` only reference the Windows one, so they can only be installed as Windows services.
 - The desktop applications in `Apps` (`WebServerApp`) target `net11.0-windows` and `net11.0` (`WinExe`) and reference the application hosts instead of the service host factories: `SysWeaver.OsApplication.Win32NT` (a Win32 window with WebView2) for Windows, `SysWeaver.OsApplication.Linux` (a GTK window with WebKitGTK) for Linux.
 
-## BUILD  
+## Build  
 Building requires that the [SysWeaver](https://github.com/dosh1974/SysWeaver) repository is cloned to the same folder as the [SysWeaver.Services](https://github.com/dosh1974/SysWeaver.Services) repository:  
 ```
 C:\Dev\SysWeaver
